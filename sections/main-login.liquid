@@ -1,0 +1,131 @@
+<section class="section section--ice" id="MainLogin-{{ section.id }}">
+  <div class="page-width" style="max-width: 48rem; margin: 0 auto;">
+    <div class="section__header">
+      <h1 class="section__heading">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.subheading != blank -%}
+        <p class="section__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="card">
+      {%- form 'customer_login' -%}
+        {%- if form.errors -%}
+          <div style="color: var(--color-signal-red); margin-bottom: 1.6rem;">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div style="margin-bottom: 1.6rem;">
+          <label for="CustomerEmail">{{ section.settings.email_label | escape }}</label>
+          <input
+            type="email"
+            name="customer[email]"
+            id="CustomerEmail"
+            autocomplete="email"
+            style="width: 100%; padding: 1.2rem; margin-top: 0.4rem; border: 1px solid var(--color-light-gray); border-radius: var(--radius-sm);"
+          >
+        </div>
+
+        <div style="margin-bottom: 2.4rem;">
+          <label for="CustomerPassword">{{ section.settings.password_label | escape }}</label>
+          <input
+            type="password"
+            name="customer[password]"
+            id="CustomerPassword"
+            autocomplete="current-password"
+            style="width: 100%; padding: 1.2rem; margin-top: 0.4rem; border: 1px solid var(--color-light-gray); border-radius: var(--radius-sm);"
+          >
+        </div>
+
+        <button type="submit" class="button button--primary button--full">
+          {{ section.settings.submit_text | escape }}
+        </button>
+
+        <p style="text-align: center; margin-top: 1.6rem;">
+          <a href="{{ routes.account_recover_url }}">{{ section.settings.forgot_text | escape }}</a>
+        </p>
+      {%- endform -%}
+
+      {%- if section.settings.show_apply_note -%}
+        <div style="margin-top: 2.4rem; padding-top: 2.4rem; border-top: 1px solid var(--color-light-gray); text-align: center;">
+          <p class="card__text" style="margin-bottom: 1.2rem;">{{ section.settings.apply_note | escape }}</p>
+          {% render 'button',
+            text: section.settings.apply_button_text,
+            url: section.settings.apply_button_url,
+            style: 'secondary',
+            class: 'button--full'
+          %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer login",
+  "tag": "section",
+  "class": "section-main-login",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Wholesale Login"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Sign in to your approved wholesale account."
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "password_label",
+      "label": "Password label",
+      "default": "Password"
+    },
+    {
+      "type": "text",
+      "id": "submit_text",
+      "label": "Submit button text",
+      "default": "Sign In"
+    },
+    {
+      "type": "text",
+      "id": "forgot_text",
+      "label": "Forgot password text",
+      "default": "Forgot your password?"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_apply_note",
+      "label": "Show apply note",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "apply_note",
+      "label": "Apply note",
+      "default": "Don't have an account? Apply for wholesale access."
+    },
+    {
+      "type": "text",
+      "id": "apply_button_text",
+      "label": "Apply button text",
+      "default": "Become a Customer"
+    },
+    {
+      "type": "url",
+      "id": "apply_button_url",
+      "label": "Apply button link"
+    }
+  ]
+}
+{% endschema %}

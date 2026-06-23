@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "background_style": "white",
+        "heading": "Return Policy",
+        "subheading": "Return terms for approved wholesale accounts."
+      }
+    },
+    "content": {
+      "type": "rich-text",
+      "settings": {
+        "narrow": true,
+        "content": "<p><em>Effective date: [To be determined]</em></p><p>Return policy content to be finalized. Contact info@allstardistribution.com for return authorization on wholesale orders.</p><p>All returns require prior approval from ALLSTAR DISTRIBUTION. Unauthorized returns will not be accepted.</p>"
+      }
+    }
+  },
+  "order": ["header", "content"]
+}

@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "header": {
+      "name": "Header"
+    },
+    "footer": {
+      "name": "Footer"
+    },
+    "hero": {
+      "name": "Hero"
+    },
+    "value-pillars": {
+      "name": "Value pillars"
+    },
+    "audience-split": {
+      "name": "Audience split"
+    },
+    "category-grid": {
+      "name": "Category grid"
+    },
+    "trust-block": {
+      "name": "Trust block"
+    },
+    "process-steps": {
+      "name": "Process steps"
+    },
+    "cta-banner": {
+      "name": "CTA banner"
+    },
+    "page-header": {
+      "name": "Page header"
+    },
+    "rich-text": {
+      "name": "Rich text"
+    },
+    "faq": {
+      "name": "FAQ"
+    },
+    "feature-list": {
+      "name": "Feature list"
+    },
+    "application-info": {
+      "name": "Application info"
+    },
+    "contact-info": {
+      "name": "Contact info"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "background_style": "white",
+        "heading": "Terms & Conditions",
+        "subheading": "Wholesale account terms governing your relationship with ALLSTAR DISTRIBUTION INC."
+      }
+    },
+    "content": {
+      "type": "rich-text",
+      "settings": {
+        "narrow": true,
+        "content": "<p><em>Effective date: [To be determined]</em></p><h2>1. Eligibility</h2><p>Wholesale accounts are available to established businesses only. Consumer and personal purchases are not permitted.</p><h2>2. Account Approval</h2><p>All accounts require manual approval. ALLSTAR reserves the right to approve, deny, or revoke accounts at its discretion.</p><h2>3. Pricing & Confidentiality</h2><p>Wholesale pricing is confidential. Resellers may not share pricing with unauthorized parties.</p><h2>4. MAP Policy</h2><p>All resellers must comply with Minimum Advertised Price (MAP) policies as specified in their account agreement.</p><h2>5. Ordering & Payment</h2><p>Orders are confirmed only upon ALLSTAR acceptance. Payment is due at order unless Net 30 terms have been approved.</p><h2>6. Product Availability</h2><p>Product availability is not guaranteed. Out-of-stock items may be cancelled with refund.</p><h2>7. Returns</h2><p>Returns are governed by our Return Policy. Contact info@allstardistribution.com for return authorization.</p><h2>8. Shipping</h2><p>Shipping terms are governed by our Shipping Policy.</p><h2>9. Termination</h2><p>ALLSTAR may terminate accounts for MAP violations, unauthorized pricing disclosure, or breach of these terms.</p><h2>10. Governing Law</h2><p>These terms are governed by the laws of the State of Florida. Disputes shall be resolved through binding arbitration in Hillsborough County, Florida.</p><h2>Contact</h2><p>info@allstardistribution.com</p>"
+      }
+    }
+  },
+  "order": ["header", "content"]
+}

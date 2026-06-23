@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "heading": "Page Not Found",
+        "text": "The page you are looking for does not exist or has been moved.",
+        "button_primary_text": "Return Home",
+        "button_secondary_text": "Become a Customer",
+        "button_secondary_url": "/pages/wholesale-application"
+      }
+    }
+  },
+  "order": ["main"]
+}

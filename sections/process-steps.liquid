@@ -1,0 +1,95 @@
+<section class="section{% if section.settings.background_style == 'ice' %} section--ice{% endif %}" id="ProcessSteps-{{ section.id }}">
+  <div class="page-width">
+    <div class="section__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="section__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="steps">
+      {%- for block in section.blocks -%}
+        <div class="step" {{ block.shopify_attributes }}>
+          {%- if block.settings.title != blank -%}
+            <h3 class="step__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="step__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Process steps",
+  "tag": "section",
+  "class": "section-process-steps",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "ice", "label": "Ice" }
+      ],
+      "default": "white"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How It Works"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Apply"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Submit your wholesale account application with business and platform details."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Process steps",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Apply", "text": "Submit your wholesale account application with business and platform details." } },
+        { "type": "step", "settings": { "title": "Get Approved", "text": "Our team reviews your application within 2–3 business days." } },
+        { "type": "step", "settings": { "title": "Place Orders", "text": "Access confidential wholesale pricing and place orders through your account." } },
+        { "type": "step", "settings": { "title": "Grow", "text": "Scale your business with fulfillment-ready inventory and ongoing support." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

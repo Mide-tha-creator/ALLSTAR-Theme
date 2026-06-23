@@ -1,0 +1,108 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "background_style": "ice",
+        "eyebrow": "For Manufacturers",
+        "heading": "Manufacturer Partnership",
+        "subheading": "Expand your brand reach with an authorized distribution partner that protects MAP pricing and manages reseller relationships."
+      }
+    },
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Why Partner With ALLSTAR",
+        "narrow": true,
+        "content": "<p>ALLSTAR DISTRIBUTION provides manufacturers with a professional, MAP-compliant distribution channel to approved resellers across the United States. We own inventory, manage reseller relationships, and protect your brand integrity.</p>"
+      }
+    },
+    "offers": {
+      "type": "feature-list",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "title": "Authorized Distribution", "text": "Clean supply chain with verified reseller network." } },
+        "f2": { "type": "feature", "settings": { "title": "MAP Enforcement", "text": "Contractual pricing protection across all channels." } },
+        "f3": { "type": "feature", "settings": { "title": "Inventory Ownership", "text": "True distributor model with warehouse operations." } },
+        "f4": { "type": "feature", "settings": { "title": "Multi-Channel Reach", "text": "Amazon, Walmart, eBay, TikTok Shop, Shopify, and retail." } },
+        "f5": { "type": "feature", "settings": { "title": "Reseller Management", "text": "Vetting, approval, and ongoing compliance monitoring." } },
+        "f6": { "type": "feature", "settings": { "title": "Fulfillment Operations", "text": "Blind dropshipping and FBA prep support." } },
+        "f7": { "type": "feature", "settings": { "title": "Reporting & Transparency", "text": "Regular communication on inventory and sales performance." } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6", "f7"],
+      "settings": {
+        "heading": "What ALLSTAR Offers Manufacturers"
+      }
+    },
+    "capabilities": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Distribution Capabilities",
+        "narrow": true,
+        "content": "<p>ALLSTAR DISTRIBUTION maintains inventory ownership, warehouse operations, and fulfillment infrastructure to support manufacturer brands at scale. We handle order processing, shipping logistics, and reseller compliance so you can focus on product development and brand growth.</p>"
+      }
+    },
+    "process": {
+      "type": "process-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Inquiry", "text": "Submit a manufacturer partnership inquiry with brand and product details." } },
+        "s2": { "type": "step", "settings": { "title": "Review", "text": "Our team evaluates brand fit, category alignment, and distribution potential." } },
+        "s3": { "type": "step", "settings": { "title": "Agreement", "text": "Execute distribution agreement with MAP and compliance terms." } },
+        "s4": { "type": "step", "settings": { "title": "Onboard", "text": "Products added to catalog and made available to approved resellers." } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
+      "settings": {
+        "heading": "How the Partnership Works"
+      }
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "cat_1": { "type": "category", "settings": { "title": "Consumer Electronics", "description": "Cables, accessories, audio, smart home." } },
+        "cat_2": { "type": "category", "settings": { "title": "Networking Equipment", "description": "Routers, switches, connectivity hardware." } },
+        "cat_3": { "type": "category", "settings": { "title": "Educational Toys", "description": "STEM kits and learning tools." } },
+        "cat_4": { "type": "category", "settings": { "title": "Home Goods", "description": "Household essentials and accessories." } },
+        "cat_5": { "type": "category", "settings": { "title": "Pet Products", "description": "Pet accessories and care items." } },
+        "cat_6": { "type": "category", "settings": { "title": "General Consumer Merchandise", "description": "Broad everyday consumer products." } }
+      },
+      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4", "cat_5", "cat_6"],
+      "settings": {
+        "heading": "Product Categories We Support",
+        "exclusion_note": "We do not distribute food, dietary supplements, consumables, or expiration-dated products."
+      }
+    },
+    "standards": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Standards for Manufacturer Partners",
+        "narrow": true,
+        "content": "<p>We partner with manufacturers who share our commitment to authorized distribution, MAP compliance, and brand integrity. Products must have clear UPC/GTIN identification, professional packaging, and established market demand.</p>"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "What types of manufacturers do you work with?", "answer": "<p>We partner with established brands in consumer electronics, networking, educational toys, home goods, pet products, and general consumer merchandise.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "How do you enforce MAP pricing?", "answer": "<p>All resellers sign contractual MAP agreements. Violations result in account review and potential termination.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "Do you require exclusivity?", "answer": "<p>Exclusivity terms are negotiated per partnership. We focus on building long-term, mutually beneficial relationships.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "What fulfillment options do you offer?", "answer": "<p>We support direct shipping, blind dropshipping, and Amazon FBA prep operations.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "How do I start a partnership inquiry?", "answer": "<p>Contact us at info@allstardistribution.com with your brand details, product catalog, and distribution goals.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"],
+      "settings": {
+        "heading": "Frequently Asked Questions"
+      }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "heading": "Interested in Partnering?",
+        "text": "Contact ALLSTAR DISTRIBUTION to discuss authorized distribution for your brand.",
+        "button_primary_text": "Contact Us",
+        "button_primary_url": "/pages/contact",
+        "button_secondary_text": "Email Us",
+        "button_secondary_url": "mailto:info@allstardistribution.com"
+      }
+    }
+  },
+  "order": ["header", "intro", "offers", "capabilities", "process", "categories", "standards", "faq", "cta"]
+}

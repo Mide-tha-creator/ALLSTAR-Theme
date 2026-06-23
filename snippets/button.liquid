@@ -1,0 +1,31 @@
+{% comment %}
+  Renders a button link.
+
+  Accepts:
+  - text: {String} Button label
+  - url: {String} Button URL
+  - style: {String} 'primary', 'secondary', 'outline', 'outline-light', or 'white' (optional, default 'primary')
+  - class: {String} Additional CSS classes (optional)
+  - full_width: {Boolean} Full width on mobile (optional)
+{% endcomment %}
+
+{%- liquid
+  assign button_style = style | default: 'primary'
+  assign button_class = 'button button--' | append: button_style
+  if class != blank
+    assign button_class = button_class | append: ' ' | append: class
+  endif
+  if full_width
+    assign button_class = button_class | append: ' button--full'
+  endif
+-%}
+
+{%- if text != blank -%}
+  <a
+    href="{{ url | default: '#' }}"
+    class="{{ button_class }}"
+    {% if url == blank %}aria-disabled="true"{% endif %}
+  >
+    {{- text | escape -}}
+  </a>
+{%- endif -%}

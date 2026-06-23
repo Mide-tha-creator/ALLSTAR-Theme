@@ -1,0 +1,112 @@
+<section class="section section--off-white" id="FounderBio-{{ section.id }}">
+  <div class="page-width">
+    <div class="founder-bio">
+      {%- if section.settings.image != blank -%}
+        <div class="founder-bio__media">
+          {{
+            section.settings.image
+            | image_url: width: 600
+            | image_tag:
+              class: 'founder-bio__image',
+              widths: '300, 400, 600',
+              sizes: '(min-width: 750px) 30vw, 100vw',
+              alt: section.settings.name
+          }}
+        </div>
+      {%- endif -%}
+
+      <div class="founder-bio__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.name != blank -%}
+          <h2 class="founder-bio__name">{{ section.settings.name | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <p class="founder-bio__title">{{ section.settings.title | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.bio != blank -%}
+          <div class="founder-bio__text editorial rte">{{ section.settings.bio }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .founder-bio {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 100rem;
+    margin: 0 auto;
+  }
+
+  .founder-bio__image {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .founder-bio__name {
+    margin-bottom: 0.4rem;
+  }
+
+  .founder-bio__title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-steel-blue);
+    margin: 0 0 2rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .founder-bio {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Founder bio",
+  "tag": "section",
+  "class": "section-founder-bio",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Leadership"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Name",
+      "default": "Gregory A. Reniska Sr."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Founder, ALLSTAR DISTRIBUTION INC"
+    },
+    {
+      "type": "richtext",
+      "id": "bio",
+      "label": "Biography",
+      "default": "<p>Founder biography content goes here.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founder bio"
+    }
+  ]
+}
+{% endschema %}

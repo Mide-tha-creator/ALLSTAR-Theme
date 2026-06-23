@@ -1,0 +1,140 @@
+<section class="section" id="FeatureList-{{ section.id }}">
+  <div class="page-width" style="max-width: 80rem; margin: 0 auto;">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="section__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <p class="section__subheading" style="margin-bottom: 2.4rem;">{{ section.settings.intro | escape }}</p>
+    {%- endif -%}
+
+    <ul class="feature-list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="feature-list__item" {{ block.shopify_attributes }}>
+          <span class="feature-list__bullet" aria-hidden="true"></span>
+          <div>
+            {%- if block.settings.title != blank -%}
+              <strong class="feature-list__title">{{ block.settings.title | escape }}</strong>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <span class="feature-list__text">{{ block.settings.text | escape }}</span>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.button_text != blank -%}
+      <div class="button-group" style="margin-top: 2.4rem;">
+        {% render 'button',
+          text: section.settings.button_text,
+          url: section.settings.button_url,
+          style: section.settings.button_style
+        %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .feature-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .feature-list__item {
+    display: flex;
+    gap: 1.2rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--color-light-gray);
+  }
+
+  .feature-list__item:last-child {
+    border-bottom: none;
+  }
+
+  .feature-list__bullet {
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-top: 0.8rem;
+    background: var(--color-steel-blue);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .feature-list__title {
+    display: block;
+    font-size: 1.6rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .feature-list__text {
+    font-size: 1.5rem;
+    color: var(--color-slate);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Feature list",
+  "tag": "section",
+  "class": "section-feature-list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What We Offer"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "primary", "label": "Signal Red" },
+        { "value": "secondary", "label": "Steel Blue" },
+        { "value": "outline", "label": "Outline" }
+      ],
+      "default": "primary"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature list"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,155 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "ALLSTAR Distribution",
+    "theme_version": "1.0.2",
+    "theme_author": "ALLSTAR Distribution Inc",
+    "theme_documentation_url": "https://allstardistribution.com",
+    "theme_support_url": "https://allstardistribution.com/pages/contact"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Header logo",
+        "info": "Upload Logo v1 (horizontal white) for navy header, or Logo v2 (navy) for light header."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 80,
+        "max": 300,
+        "step": 10,
+        "default": 180,
+        "unit": "px",
+        "label": "Logo width"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Upload Logo v6 (icon navy)."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_navy",
+        "label": "ALLSTAR Navy",
+        "default": "#0D1F3C"
+      },
+      {
+        "type": "color",
+        "id": "color_steel_blue",
+        "label": "ALLSTAR Steel Blue",
+        "default": "#1B4F8A"
+      },
+      {
+        "type": "color",
+        "id": "color_signal_red",
+        "label": "ALLSTAR Signal Red",
+        "default": "#C0392B"
+      },
+      {
+        "type": "color",
+        "id": "color_slate",
+        "label": "ALLSTAR Slate",
+        "default": "#4A6278"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "ALLSTAR Gold",
+        "default": "#C9A84C"
+      },
+      {
+        "type": "color",
+        "id": "color_ice",
+        "label": "ALLSTAR Ice",
+        "default": "#E8F1F8"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Body text",
+        "default": "#000000"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "default": "inter_n4",
+        "label": "Heading font"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "default": "inter_n4",
+        "label": "Body font"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_editorial",
+        "default": "ibm_plex_serif_n4",
+        "label": "Editorial font"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1600,
+        "step": 50,
+        "default": 1200,
+        "unit": "px",
+        "label": "Page width"
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "min": 40,
+        "max": 120,
+        "step": 10,
+        "default": 80,
+        "unit": "px",
+        "label": "Section spacing"
+      }
+    ]
+  },
+  {
+    "name": "Contact",
+    "settings": [
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Contact email",
+        "default": "info@allstardistribution.com"
+      },
+      {
+        "type": "text",
+        "id": "contact_location",
+        "label": "Location",
+        "default": "Brandon, Florida"
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "background_style": "white",
+        "heading": "Privacy Policy",
+        "subheading": "How ALLSTAR DISTRIBUTION INC collects, uses, and protects your information."
+      }
+    },
+    "content": {
+      "type": "rich-text",
+      "settings": {
+        "narrow": true,
+        "content": "<p><em>Effective date: [To be determined]</em></p><h2>Introduction</h2><p>ALLSTAR DISTRIBUTION INC (\"ALLSTAR,\" \"we,\" \"us,\" or \"our\") respects your privacy. This Privacy Policy describes how we collect, use, and protect information when you visit allstardistribution.com or apply for a wholesale account.</p><h2>Information We Collect</h2><p>We collect business information submitted through wholesale applications, including company name, contact details, tax identification, resale certificates, and platform URLs. We also collect standard website analytics data.</p><h2>How We Use Information</h2><p>We use collected information to review wholesale applications, manage accounts, process orders, communicate with you, and comply with legal obligations.</p><h2>Data Sharing</h2><p>We do not sell your personal or business information. We may share data with service providers who assist in operations, payment processing, and fulfillment.</p><h2>Cookies</h2><p>We use cookies and similar technologies for analytics and site functionality. You may manage cookie preferences through your browser settings.</p><h2>Data Retention</h2><p>We retain business and transaction data as required for tax, legal, and operational compliance.</p><h2>Contact</h2><p>For privacy inquiries, contact us at info@allstardistribution.com.</p>"
+      }
+    }
+  },
+  "order": ["header", "content"]
+}

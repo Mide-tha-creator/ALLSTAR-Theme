@@ -1,0 +1,111 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "background_style": "ice",
+        "eyebrow": "For Resellers",
+        "heading": "Reseller Program",
+        "subheading": "Access wholesale pricing, verified inventory, and fulfillment support as an approved ALLSTAR reseller."
+      }
+    },
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "What the Program Offers",
+        "narrow": true,
+        "content": "<p>The ALLSTAR Reseller Program provides approved businesses with confidential wholesale pricing, manufacturer-direct inventory, and multi-channel fulfillment support. This is a B2B-only program — not open to consumer or personal purchases.</p>"
+      }
+    },
+    "qualifies": {
+      "type": "feature-list",
+      "blocks": {
+        "q1": { "type": "feature", "settings": { "title": "Established Business", "text": "Registered business entity with valid EIN." } },
+        "q2": { "type": "feature", "settings": { "title": "Resale Certificate", "text": "Valid resale certificate for your state(s) of operation." } },
+        "q3": { "type": "feature", "settings": { "title": "Active Selling Platforms", "text": "Amazon, Walmart, eBay, TikTok Shop, Shopify, or brick-and-mortar." } },
+        "q4": { "type": "feature", "settings": { "title": "MAP Agreement", "text": "Willingness to comply with MAP pricing policies." } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"],
+      "settings": {
+        "heading": "Who Qualifies"
+      }
+    },
+    "platforms": {
+      "type": "icon-list",
+      "blocks": {
+        "p1": { "type": "item", "settings": { "title": "Amazon", "text": "FBA and FBM support" } },
+        "p2": { "type": "item", "settings": { "title": "Walmart", "text": "Marketplace fulfillment" } },
+        "p3": { "type": "item", "settings": { "title": "eBay", "text": "Multi-channel selling" } },
+        "p4": { "type": "item", "settings": { "title": "TikTok Shop", "text": "Social commerce" } },
+        "p5": { "type": "item", "settings": { "title": "Shopify", "text": "DTC storefronts" } },
+        "p6": { "type": "item", "settings": { "title": "Brick & Mortar", "text": "Retail locations" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6"],
+      "settings": {
+        "heading": "Platforms Supported",
+        "columns": "3"
+      }
+    },
+    "benefits": {
+      "type": "value-pillars",
+      "blocks": {
+        "b1": { "type": "pillar", "settings": { "title": "Confidential Pricing", "text": "Wholesale pricing visible only to approved accounts." } },
+        "b2": { "type": "pillar", "settings": { "title": "Verified Inventory", "text": "Manufacturer-direct, authorized sourcing." } },
+        "b3": { "type": "pillar", "settings": { "title": "Fulfillment Support", "text": "Blind dropship and FBA prep available." } },
+        "b4": { "type": "pillar", "settings": { "title": "Net 30 Terms", "text": "Available for credit-approved accounts." } },
+        "b5": { "type": "pillar", "settings": { "title": "Dedicated Support", "text": "Account management for ongoing orders." } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4", "b5"],
+      "settings": {
+        "heading": "Reseller Benefits",
+        "background_style": "ice"
+      }
+    },
+    "process": {
+      "type": "process-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Apply", "text": "Submit wholesale application with business details." } },
+        "s2": { "type": "step", "settings": { "title": "Review", "text": "Manual review within 2–3 business days." } },
+        "s3": { "type": "step", "settings": { "title": "Approval", "text": "Receive account credentials and catalog access." } },
+        "s4": { "type": "step", "settings": { "title": "Order", "text": "Browse catalog and place wholesale orders." } },
+        "s5": { "type": "step", "settings": { "title": "Grow", "text": "Scale with fulfillment support and reorders." } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5"],
+      "settings": {
+        "heading": "Onboarding Process"
+      }
+    },
+    "requirements": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "What You Need to Apply",
+        "narrow": true,
+        "content": "<ul><li>Business name, type, and state of registration</li><li>Contact name, title, business email, and phone</li><li>EIN and resale certificate (PDF, JPG, or PNG)</li><li>Platform URLs and monthly sales volume</li><li>Product category interests</li><li>Agreement to terms and MAP policy</li></ul>"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "Who can apply for a wholesale account?", "answer": "<p>Established businesses with valid resale certificates and active selling platforms.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "How long does approval take?", "answer": "<p>Applications are typically reviewed within 2–3 business days.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "Is pricing visible before approval?", "answer": "<p>No. Wholesale pricing is confidential and available only to approved accounts.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "What payment terms are available?", "answer": "<p>Payment at order is standard. Net 30 terms are available for credit-approved accounts.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "Do you offer dropshipping?", "answer": "<p>Yes. Blind dropshipping is available with no ALLSTAR branding on packages.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"],
+      "settings": {
+        "heading": "Frequently Asked Questions"
+      }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "heading": "Apply for Wholesale Access",
+        "text": "Start your application today and join the ALLSTAR reseller network.",
+        "button_primary_text": "Become a Customer",
+        "button_primary_url": "/pages/wholesale-application"
+      }
+    }
+  },
+  "order": ["header", "intro", "qualifies", "platforms", "benefits", "process", "requirements", "faq", "cta"]
+}

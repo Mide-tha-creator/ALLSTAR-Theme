@@ -1,0 +1,78 @@
+<section class="section" id="ValuesGrid-{{ section.id }}">
+  <div class="page-width">
+    <div class="section__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+
+    <div class="grid grid--{% if section.blocks.size <= 3 %}3{% else %}2{% endif %}">
+      {%- for block in section.blocks -%}
+        <div class="card" {{ block.shopify_attributes }}>
+          {%- if block.settings.title != blank -%}
+            <h3 class="card__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="card__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Values grid",
+  "tag": "section",
+  "class": "section-values-grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our Values"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What We Stand For"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Integrity"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Values grid",
+      "blocks": [
+        { "type": "value", "settings": { "title": "Integrity", "text": "Authorized sourcing and transparent business practices." } },
+        { "type": "value", "settings": { "title": "Compliance", "text": "MAP enforcement and contractual accountability." } },
+        { "type": "value", "settings": { "title": "Partnership", "text": "Long-term relationships with manufacturers and resellers." } },
+        { "type": "value", "settings": { "title": "Excellence", "text": "Operational reliability and fulfillment readiness." } },
+        { "type": "value", "settings": { "title": "Confidentiality", "text": "Protected pricing and supplier relationships." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

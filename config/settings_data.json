@@ -1,0 +1,20 @@
+{
+  "current": {
+    "logo_width": 180,
+    "color_navy": "#0D1F3C",
+    "color_steel_blue": "#1B4F8A",
+    "color_signal_red": "#C0392B",
+    "color_slate": "#4A6278",
+    "color_gold": "#C9A84C",
+    "color_ice": "#E8F1F8",
+    "color_background": "#FFFFFF",
+    "color_text": "#000000",
+    "font_heading": "inter_n4",
+    "font_body": "inter_n4",
+    "font_editorial": "ibm_plex_serif_n4",
+    "page_width": 1200,
+    "section_spacing": 80,
+    "contact_email": "info@allstardistribution.com",
+    "contact_location": "Brandon, Florida"
+  }
+}

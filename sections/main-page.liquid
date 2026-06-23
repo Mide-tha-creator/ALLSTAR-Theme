@@ -1,0 +1,17 @@
+<section class="section" id="MainPage-{{ section.id }}">
+  <div class="page-width rte" style="max-width: 80rem; margin: 0 auto;">
+    {%- if page.title != blank -%}
+      <h1>{{ page.title | escape }}</h1>
+    {%- endif -%}
+    {{ page.content }}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page content",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

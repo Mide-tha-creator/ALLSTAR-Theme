@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "background_style": "ice",
+        "eyebrow": "Wholesale Application",
+        "heading": "Apply for a Wholesale Account",
+        "subheading": "Complete the application below. All fields are required unless noted otherwise. Review takes 2–3 business days."
+      }
+    },
+    "application": {
+      "type": "application-info",
+      "blocks": {
+        "b1": { "type": "info_block", "settings": { "heading": "Approval Process", "content": "<p>All applications undergo manual review. You will receive an email confirmation upon submission. Our team evaluates business registration, resale certificate validity, platform URLs, and category fit.</p>" } },
+        "b2": { "type": "info_block", "settings": { "heading": "Required Documentation", "content": "<ul><li>Valid resale certificate (PDF, JPG, or PNG, max 5MB)</li><li>Business registration information</li><li>EIN</li><li>Platform URLs and selling history</li></ul>" } },
+        "b3": { "type": "info_block", "settings": { "heading": "What Happens After You Apply", "content": "<ol><li>Submit application</li><li>Manual review (2–3 business days)</li><li>Approval, denial, or request for more information</li><li>Approved accounts receive login credentials and catalog access</li></ol>" } },
+        "b4": { "type": "info_block", "settings": { "heading": "Approval Timeline", "content": "<p>Most applications are reviewed within 2–3 business days. Complex applications may require additional documentation.</p>" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"],
+      "settings": {
+        "heading": "Wholesale Account Application",
+        "intro": "<p>This application is for B2B wholesale accounts only. Consumer and personal purchases are not permitted.</p>",
+        "form_heading": "Application Form",
+        "form_note": "Connect your Shopify Forms or form builder app below.",
+        "contact_text": "Questions before applying? Contact us at",
+        "contact_email": "info@allstardistribution.com"
+      }
+    }
+  },
+  "order": ["header", "application"]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer-main": {
+      "type": "footer",
+      "settings": {
+        "tagline": "Manufacturer-Direct Wholesale Distribution",
+        "tagline_subtext": "Serving approved resellers nationwide.",
+        "company_heading": "Company",
+        "menu_company": "footer-company",
+        "apply_heading": "Apply & Access",
+        "menu_apply": "footer-apply",
+        "legal_heading": "Legal",
+        "menu_legal": "footer-legal",
+        "contact_heading": "Contact",
+        "contact_email": "info@allstardistribution.com",
+        "contact_location": "Brandon, Florida",
+        "rights_text": "All rights reserved."
+      }
+    }
+  },
+  "order": ["footer-main"]
+}

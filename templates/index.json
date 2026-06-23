@@ -1,0 +1,149 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "background_style": "white",
+        "eyebrow": "B2B Wholesale Distribution",
+        "heading": "Manufacturer-Direct Wholesale Distribution",
+        "subheading": "ALLSTAR DISTRIBUTION connects authorized manufacturers with approved resellers across the United States. Inventory ownership, MAP compliance, and fulfillment-ready operations.",
+        "button_primary_text": "Become a Customer",
+        "button_primary_url": "/pages/wholesale-application",
+        "button_primary_style": "primary",
+        "button_secondary_text": "Manufacturer Partnership",
+        "button_secondary_url": "/pages/manufacturer-partnership",
+        "button_secondary_style": "secondary"
+      }
+    },
+    "value_pillars": {
+      "type": "value-pillars",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Direct Sourcing",
+            "text": "Manufacturer-direct inventory ownership with verified authorized sourcing."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Verified Partners",
+            "text": "Approved manufacturers and resellers with MAP compliance and clean supply chains."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "title": "Fulfillment Ready",
+            "text": "Blind dropshipping, FBA prep, and multi-channel fulfillment support."
+          }
+        }
+      },
+      "block_order": ["pillar_1", "pillar_2", "pillar_3"],
+      "settings": {
+        "eyebrow": "Why ALLSTAR",
+        "heading": "Built for B2B Wholesale",
+        "subheading": "Three pillars that define how ALLSTAR DISTRIBUTION serves manufacturers and resellers."
+      }
+    },
+    "audience_split": {
+      "type": "audience-split",
+      "blocks": {
+        "audience_1": {
+          "type": "audience",
+          "settings": {
+            "title": "For Manufacturers",
+            "text": "Expand your brand reach with an authorized distribution partner that protects MAP pricing and manages reseller relationships.",
+            "button_text": "Partner With Us",
+            "button_url": "/pages/manufacturer-partnership",
+            "button_style": "secondary"
+          }
+        },
+        "audience_2": {
+          "type": "audience",
+          "settings": {
+            "title": "For Resellers",
+            "text": "Access wholesale pricing, verified inventory, and fulfillment support across Amazon, Walmart, eBay, and more.",
+            "button_text": "Become a Customer",
+            "button_url": "/pages/wholesale-application",
+            "button_style": "primary"
+          }
+        }
+      },
+      "block_order": ["audience_1", "audience_2"],
+      "settings": {
+        "eyebrow": "Who We Serve",
+        "heading": "Two Audiences, One Distribution Partner"
+      }
+    },
+    "category_grid": {
+      "type": "category-grid",
+      "blocks": {
+        "cat_1": { "type": "category", "settings": { "title": "Consumer Electronics", "description": "Cables, accessories, audio, smart home, portable electronics." } },
+        "cat_2": { "type": "category", "settings": { "title": "Networking Equipment", "description": "Routers, switches, range extenders, connectivity hardware." } },
+        "cat_3": { "type": "category", "settings": { "title": "Educational Toys", "description": "STEM kits, learning tools, developmental toys." } },
+        "cat_4": { "type": "category", "settings": { "title": "Home Goods", "description": "Household essentials, organization, home accessories." } },
+        "cat_5": { "type": "category", "settings": { "title": "Pet Products", "description": "Accessories, care items, everyday pet supplies." } },
+        "cat_6": { "type": "category", "settings": { "title": "General Consumer Merchandise", "description": "Broad everyday consumer products." } }
+      },
+      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4", "cat_5", "cat_6"],
+      "settings": {
+        "eyebrow": "Product Categories",
+        "heading": "Wholesale Categories",
+        "subheading": "Six core categories for approved wholesale accounts.",
+        "exclusion_note": "We do not distribute food, dietary supplements, consumables, or expiration-dated products."
+      }
+    },
+    "trust_block": {
+      "type": "trust-block",
+      "blocks": {
+        "stat_1": { "type": "stat", "settings": { "value": "22+", "label": "Years Experience" } },
+        "stat_2": { "type": "stat", "settings": { "value": "6", "label": "Product Categories" } },
+        "stat_3": { "type": "stat", "settings": { "value": "US", "label": "Nationwide Service" } }
+      },
+      "block_order": ["stat_1", "stat_2", "stat_3"],
+      "settings": {
+        "eyebrow": "About ALLSTAR",
+        "heading": "22 Years of Wholesale Distribution",
+        "text": "<p>ALLSTAR DISTRIBUTION INC is a Florida-based wholesale distributor founded by Gregory A. Reniska Sr. We serve approved resellers nationwide with manufacturer-direct inventory and MAP-compliant operations.</p>",
+        "button_text": "About Us",
+        "button_url": "/pages/about",
+        "button_style": "secondary"
+      }
+    },
+    "process_steps": {
+      "type": "process-steps",
+      "blocks": {
+        "step_1": { "type": "step", "settings": { "title": "Apply", "text": "Submit your wholesale account application with business and platform details." } },
+        "step_2": { "type": "step", "settings": { "title": "Get Approved", "text": "Our team reviews your application within 2–3 business days." } },
+        "step_3": { "type": "step", "settings": { "title": "Place Orders", "text": "Access confidential wholesale pricing and place orders through your account." } },
+        "step_4": { "type": "step", "settings": { "title": "Grow", "text": "Scale your business with fulfillment-ready inventory and ongoing support." } }
+      },
+      "block_order": ["step_1", "step_2", "step_3", "step_4"],
+      "settings": {
+        "eyebrow": "For Resellers",
+        "heading": "How It Works",
+        "subheading": "Four steps from application to wholesale ordering."
+      }
+    },
+    "cta_banner": {
+      "type": "cta-banner",
+      "settings": {
+        "heading": "Ready to Become a Customer?",
+        "text": "Apply for a wholesale account and access manufacturer-direct inventory with MAP-compliant pricing.",
+        "button_primary_text": "Become a Customer",
+        "button_primary_url": "/pages/wholesale-application"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "value_pillars",
+    "audience_split",
+    "category_grid",
+    "trust_block",
+    "process_steps",
+    "cta_banner"
+  ]
+}

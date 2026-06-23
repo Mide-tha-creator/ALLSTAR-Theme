@@ -1,0 +1,19 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header-main": {
+      "type": "header",
+      "settings": {
+        "header_background": "#0D1F3C",
+        "menu": "main-menu",
+        "cta_text": "Become a Customer",
+        "cta_url": "/pages/wholesale-application",
+        "login_text": "Wholesale Login",
+        "login_url": "/account/login",
+        "login_button_style": "outline-light"
+      }
+    }
+  },
+  "order": ["header-main"]
+}

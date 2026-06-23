@@ -1,0 +1,208 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign header_brightness = section.settings.header_background | color_brightness
+  assign header_class = 'header'
+  if header_brightness > 160
+    assign header_class = header_class | append: ' header--light'
+  endif
+-%}
+
+<header
+  class="{{ header_class }}"
+  style="--header-bg: {{ section.settings.header_background }};"
+  data-section-id="{{ section.id }}"
+>
+  <div class="header__inner page-width">
+    <div class="header__left">
+      <button
+        class="header__menu-toggle"
+        type="button"
+        aria-label="{{ 'accessibility.menu' | t }}"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <span class="header__menu-icon" aria-hidden="true"></span>
+      </button>
+
+      <a href="{{ routes.root_url }}" class="header__logo-link">
+        {%- if section.settings.logo != blank -%}
+          {{
+            section.settings.logo
+            | image_url: width: 400
+            | image_tag:
+              class: 'header__logo',
+              widths: '180, 240, 300, 400',
+              width: settings.logo_width,
+              alt: section.settings.logo.alt | default: shop.name
+          }}
+        {%- elsif settings.logo != blank -%}
+          {{
+            settings.logo
+            | image_url: width: 400
+            | image_tag:
+              class: 'header__logo',
+              widths: '180, 240, 300, 400',
+              width: settings.logo_width,
+              alt: settings.logo.alt | default: shop.name
+          }}
+        {%- else -%}
+          <span class="header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="header__nav" aria-label="{{ 'accessibility.main_navigation' | t }}">
+      {%- if section.settings.menu != blank -%}
+        <ul class="header__menu list-menu" role="list">
+          {% render 'header-menu-links', menu: section.settings.menu, link_class: 'header__menu-link' %}
+        </ul>
+      {%- endif -%}
+    </nav>
+
+    <div class="header__actions">
+      {%- if section.settings.login_text != blank -%}
+        {% render 'button',
+          text: section.settings.login_text,
+          url: section.settings.login_url | default: routes.account_login_url,
+          style: section.settings.login_button_style,
+          class: 'header__login-btn'
+        %}
+      {%- endif -%}
+
+      {%- if section.settings.cta_text != blank -%}
+        {% render 'button',
+          text: section.settings.cta_text,
+          url: section.settings.cta_url,
+          style: 'primary',
+          class: 'header__cta'
+        %}
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="header__mobile-menu" data-mobile-menu>
+    <nav class="header__mobile-nav" aria-label="{{ 'accessibility.mobile_navigation' | t }}">
+      {%- if section.settings.menu != blank -%}
+        <ul class="header__mobile-list" role="list">
+          {%- for link in section.settings.menu.links -%}
+            {%- liquid
+              assign is_home = false
+              if link.url == routes.root_url or link.url == '/'
+                assign is_home = true
+              endif
+              assign link_title_downcase = link.title | downcase
+              if link_title_downcase == 'home'
+                assign is_home = true
+              endif
+            -%}
+            {%- unless is_home -%}
+              <li>
+                <a href="{{ link.url }}" class="header__mobile-link">
+                  {{ link.title | escape }}
+                </a>
+              </li>
+            {%- endunless -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <div class="header__mobile-actions">
+        {%- if section.settings.login_text != blank -%}
+          {% render 'button',
+            text: section.settings.login_text,
+            url: section.settings.login_url | default: routes.account_login_url,
+            style: section.settings.login_button_style,
+            class: 'button--full'
+          %}
+        {%- endif -%}
+
+        {%- if section.settings.cta_text != blank -%}
+          {% render 'button',
+            text: section.settings.cta_text,
+            url: section.settings.cta_url,
+            style: 'primary',
+            class: 'button--full'
+          %}
+        {%- endif -%}
+      </div>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "header",
+  "class": "section-header",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Overrides theme logo. Upload Logo v1 for navy header."
+    },
+    {
+      "type": "color",
+      "id": "header_background",
+      "label": "Header background",
+      "default": "#0D1F3C"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Primary CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA button text",
+      "default": "Become a Customer"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA button link"
+    },
+    {
+      "type": "header",
+      "content": "Login link"
+    },
+    {
+      "type": "text",
+      "id": "login_text",
+      "label": "Login button text",
+      "default": "Wholesale Login"
+    },
+    {
+      "type": "url",
+      "id": "login_url",
+      "label": "Login button URL"
+    },
+    {
+      "type": "select",
+      "id": "login_button_style",
+      "label": "Login button style",
+      "options": [
+        { "value": "outline-light", "label": "White outline" },
+        { "value": "outline", "label": "Steel Blue outline" },
+        { "value": "secondary", "label": "Steel Blue filled" }
+      ],
+      "default": "outline-light"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

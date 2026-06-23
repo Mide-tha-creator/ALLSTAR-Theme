@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-register",
+      "settings": {
+        "heading": "Create Account",
+        "subheading": "Wholesale accounts require application and approval.",
+        "redirect_note": "ALLSTAR DISTRIBUTION uses an approved-account model. Please complete the wholesale application to create your account.",
+        "apply_button_text": "Become a Customer",
+        "apply_button_url": "/pages/wholesale-application"
+      }
+    }
+  },
+  "order": ["main"]
+}

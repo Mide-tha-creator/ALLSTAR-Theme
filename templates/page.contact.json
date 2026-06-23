@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "background_style": "ice",
+        "heading": "Contact Us",
+        "subheading": "Reach out to ALLSTAR DISTRIBUTION for wholesale inquiries and partnership questions."
+      }
+    },
+    "contact": {
+      "type": "contact-info",
+      "settings": {
+        "heading": "Get in Touch",
+        "subheading": "We respond to business inquiries during standard business hours.",
+        "email": "info@allstardistribution.com",
+        "location": "Brandon, Florida",
+        "hours": "Monday – Friday, 9 AM – 5 PM ET",
+        "form_note": "Contact form will be added here via Shopify Forms or a form app."
+      }
+    }
+  },
+  "order": ["header", "contact"]
+}

@@ -1,0 +1,176 @@
+<section class="section" id="MainProduct-{{ section.id }}">
+  <div class="page-width">
+    <div class="product-layout">
+      <div class="product-layout__media">
+        {%- if product.featured_image -%}
+          {{
+            product.featured_image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'product-layout__image',
+              widths: '400, 600, 800, 1000, 1200',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              alt: product.title
+          }}
+        {%- endif -%}
+      </div>
+
+      <div class="product-layout__info">
+        <h1 class="product-layout__title">{{ product.title | escape }}</h1>
+
+        {%- if customer -%}
+          <p class="product-layout__price">{{ product.selected_or_first_available_variant.price | money }}</p>
+        {%- elsif section.settings.price_hidden_text != blank -%}
+          <p class="product-layout__price-hidden">{{ section.settings.price_hidden_text | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.map_note != blank -%}
+          <p class="product-layout__note">{{ section.settings.map_note | escape }}</p>
+        {%- endif -%}
+
+        <div class="product-layout__description rte">
+          {{ product.description }}
+        </div>
+
+        {%- form 'product', product -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+          {%- if section.settings.show_quantity -%}
+            <div class="product-layout__quantity" style="margin-bottom: 1.6rem;">
+              <label for="Quantity-{{ section.id }}">{{ section.settings.quantity_label | escape }}</label>
+              <input
+                type="number"
+                id="Quantity-{{ section.id }}"
+                name="quantity"
+                value="1"
+                min="1"
+                style="margin-left: 1rem; padding: 0.8rem; width: 8rem;"
+              >
+            </div>
+          {%- endif -%}
+
+          <button type="submit" class="button button--primary" {% unless product.available %}disabled{% endunless %}>
+            {%- if product.available -%}
+              {{ section.settings.add_to_cart_text | escape }}
+            {%- else -%}
+              {{ section.settings.sold_out_text | escape }}
+            {%- endif -%}
+          </button>
+        {%- endform -%}
+
+        {%- unless customer -%}
+          <p style="margin-top: 2rem; font-size: 1.4rem; color: var(--color-slate);">
+            {{ section.settings.login_prompt | escape }}
+            <a href="{{ routes.account_login_url }}">{{ section.settings.login_link_text | escape }}</a>
+          </p>
+        {%- endunless -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .product-layout__image {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .product-layout__title {
+    margin-bottom: 1.2rem;
+  }
+
+  .product-layout__price {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--color-steel-blue);
+    margin-bottom: 1.2rem;
+  }
+
+  .product-layout__price-hidden {
+    font-size: 1.6rem;
+    color: var(--color-slate);
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+
+  .product-layout__note {
+    font-size: 1.3rem;
+    color: var(--color-slate);
+    padding: 1rem 1.4rem;
+    background: var(--color-ice);
+    border-radius: var(--radius-sm);
+    margin-bottom: 2rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "price_hidden_text",
+      "label": "Hidden price text",
+      "default": "Login for wholesale pricing"
+    },
+    {
+      "type": "text",
+      "id": "map_note",
+      "label": "MAP note",
+      "default": "MAP pricing applies. Approved resellers must comply with advertised price policies."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show quantity selector",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quantity_label",
+      "label": "Quantity label",
+      "default": "Quantity"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_text",
+      "label": "Add to cart text",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_text",
+      "label": "Sold out text",
+      "default": "Sold Out"
+    },
+    {
+      "type": "text",
+      "id": "login_prompt",
+      "label": "Login prompt",
+      "default": "Wholesale pricing requires an approved account."
+    },
+    {
+      "type": "text",
+      "id": "login_link_text",
+      "label": "Login link text",
+      "default": "Wholesale Login"
+    }
+  ]
+}
+{% endschema %}

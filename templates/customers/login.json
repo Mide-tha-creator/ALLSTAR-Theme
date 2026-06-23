@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-login",
+      "settings": {
+        "heading": "Wholesale Login",
+        "subheading": "Sign in to your approved wholesale account.",
+        "show_apply_note": true,
+        "apply_button_text": "Become a Customer",
+        "apply_button_url": "/pages/wholesale-application"
+      }
+    }
+  },
+  "order": ["main"]
+}

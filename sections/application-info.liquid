@@ -1,0 +1,161 @@
+<section class="section" id="ApplicationInfo-{{ section.id }}">
+  <div class="page-width" style="max-width: 80rem; margin: 0 auto;">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="section__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="rte" style="margin-bottom: 2.4rem;">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      <div class="application-info-block" {{ block.shopify_attributes }}>
+        {%- if block.settings.heading != blank -%}
+          <h3 class="application-info-block__heading">{{ block.settings.heading | escape }}</h3>
+        {%- endif -%}
+        {%- if block.settings.content != blank -%}
+          <div class="rte application-info-block__content">{{ block.settings.content }}</div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+
+    <div class="application-info-placeholder card card--ice" style="margin-top: 3.2rem; text-align: center; padding: 4rem 2rem;">
+      {%- if section.settings.form_heading != blank -%}
+        <h3 style="margin-bottom: 1.2rem;">{{ section.settings.form_heading | escape }}</h3>
+      {%- endif -%}
+      {%- if section.settings.form_note != blank -%}
+        <p class="card__text" style="margin-bottom: 2rem;">{{ section.settings.form_note | escape }}</p>
+      {%- endif -%}
+      <p class="card__text" style="font-style: italic;">
+        {{ section.settings.form_placeholder | default: 'Application form will be added here via Shopify Forms or a form app.' | escape }}
+      </p>
+    </div>
+
+    {%- if section.settings.contact_text != blank -%}
+      <p style="text-align: center; margin-top: 2.4rem; color: var(--color-slate);">
+        {{ section.settings.contact_text | escape }}
+        {%- if section.settings.contact_email != blank -%}
+          <a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email | escape }}</a>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .application-info-block {
+    margin-bottom: 3.2rem;
+  }
+
+  .application-info-block__heading {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    color: var(--color-steel-blue);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Application info",
+  "tag": "section",
+  "class": "section-application-info",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Wholesale Account Application"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "<p>Complete the application below. All fields are required unless noted otherwise.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Form placeholder"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form section heading",
+      "default": "Application Form"
+    },
+    {
+      "type": "textarea",
+      "id": "form_note",
+      "label": "Form note",
+      "default": "You will connect your form builder app to this section."
+    },
+    {
+      "type": "text",
+      "id": "form_placeholder",
+      "label": "Placeholder text"
+    },
+    {
+      "type": "header",
+      "content": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "contact_text",
+      "label": "Contact text",
+      "default": "Questions before applying? Contact us at"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email",
+      "default": "info@allstardistribution.com"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info_block",
+      "name": "Info block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Approval Process"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Applications are reviewed within 2–3 business days.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Application info",
+      "blocks": [
+        {
+          "type": "info_block",
+          "settings": {
+            "heading": "Approval Process",
+            "content": "<p>All applications undergo manual review. You will receive an email confirmation upon submission.</p>"
+          }
+        },
+        {
+          "type": "info_block",
+          "settings": {
+            "heading": "Required Documentation",
+            "content": "<ul><li>Valid resale certificate (PDF, JPG, or PNG)</li><li>Business registration information</li><li>Platform URLs and selling history</li></ul>"
+          }
+        },
+        {
+          "type": "info_block",
+          "settings": {
+            "heading": "What Happens Next",
+            "content": "<ol><li>Submit application</li><li>Manual review (2–3 business days)</li><li>Approval notification with account credentials</li><li>Access wholesale catalog and pricing</li></ol>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

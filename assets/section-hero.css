@@ -1,0 +1,135 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-image: var(--hero-bg-image, none);
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-navy);
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  min-height: 48rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.hero__content {
+  max-width: 58rem;
+  padding-block: 1.6rem;
+}
+
+.hero__heading {
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.hero__subheading {
+  font-size: 1.8rem;
+  line-height: 1.7;
+  color: var(--color-slate);
+  margin-bottom: 3.2rem;
+  max-width: 52rem;
+}
+
+.section--navy .hero__subheading {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero__buttons {
+  gap: 1.6rem;
+}
+
+.hero--no-media .hero__inner {
+  grid-template-columns: 1fr;
+  min-height: auto;
+  padding-top: 3.2rem;
+  padding-bottom: 3.2rem;
+}
+
+.hero--no-media .hero__content {
+  max-width: 72rem;
+}
+
+.hero__media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__image {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  object-fit: cover;
+}
+
+@media screen and (min-width: 990px) {
+  .hero:not(.hero--no-media) .hero__inner {
+    min-height: 52rem;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 3.2rem;
+    text-align: center;
+    padding-top: 2.4rem;
+    padding-bottom: 2.4rem;
+  }
+
+  .hero__content {
+    max-width: none;
+    padding-block: 0;
+  }
+
+  .hero__subheading {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__buttons {
+    justify-content: center;
+  }
+
+  .hero__media {
+    order: -1;
+  }
+
+  .hero--no-media .hero__inner {
+    text-align: left;
+  }
+
+  .hero--no-media .hero__subheading {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .hero--no-media .hero__buttons {
+    justify-content: flex-start;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .hero__buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__buttons .button {
+    width: 100%;
+  }
+}

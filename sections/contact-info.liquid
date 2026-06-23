@@ -1,0 +1,112 @@
+<section class="section section--ice" id="ContactInfo-{{ section.id }}">
+  <div class="page-width">
+    <div class="section__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="section__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="grid grid--3 contact-info-grid">
+      {%- if section.settings.email != blank -%}
+        <div class="card" style="text-align: center;">
+          <h3 class="card__title">{{ section.settings.email_label | escape }}</h3>
+          <p class="card__text">
+            <a href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a>
+          </p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.location != blank -%}
+        <div class="card" style="text-align: center;">
+          <h3 class="card__title">{{ section.settings.location_label | escape }}</h3>
+          <p class="card__text">{{ section.settings.location | escape }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.hours != blank -%}
+        <div class="card" style="text-align: center;">
+          <h3 class="card__title">{{ section.settings.hours_label | escape }}</h3>
+          <p class="card__text">{{ section.settings.hours | escape }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.form_note != blank -%}
+      <div class="contact-form-placeholder card" style="margin-top: 3.2rem; text-align: center; padding: 4rem 2rem;">
+        <p class="card__text">{{ section.settings.form_note | escape }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact info",
+  "tag": "section",
+  "class": "section-contact-info",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Contact Us"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Reach out to ALLSTAR DISTRIBUTION for wholesale inquiries and partnership questions."
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email address",
+      "default": "info@allstardistribution.com"
+    },
+    {
+      "type": "text",
+      "id": "location_label",
+      "label": "Location label",
+      "default": "Location"
+    },
+    {
+      "type": "text",
+      "id": "location",
+      "label": "Location",
+      "default": "Brandon, Florida"
+    },
+    {
+      "type": "text",
+      "id": "hours_label",
+      "label": "Hours label",
+      "default": "Business Hours"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Hours",
+      "default": "Monday – Friday, 9 AM – 5 PM ET"
+    },
+    {
+      "type": "textarea",
+      "id": "form_note",
+      "label": "Form placeholder note",
+      "default": "Contact form will be added here via Shopify Forms or a form app."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact info"
+    }
+  ]
+}
+{% endschema %}

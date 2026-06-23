@@ -1,0 +1,127 @@
+<section class="section{% if section.settings.background_style == 'ice' %} section--ice{% elsif section.settings.background_style == 'off_white' %} section--off-white{% endif %}" id="ValuePillars-{{ section.id }}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="section__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="section__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="section__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="grid grid--3">
+      {%- for block in section.blocks -%}
+        <div class="card card--ice" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != blank -%}
+            {{
+              block.settings.icon
+              | image_url: width: 96
+              | image_tag: class: 'card__icon', alt: block.settings.title
+            }}
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="card__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="card__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Value pillars",
+  "tag": "section",
+  "class": "section-value-pillars",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "ice", "label": "Ice" },
+        { "value": "off_white", "label": "Off-white" }
+      ],
+      "default": "white"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why ALLSTAR"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Direct Sourcing"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Manufacturer-direct inventory ownership with verified authorized sourcing."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Value pillars",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Direct Sourcing",
+            "text": "Manufacturer-direct inventory ownership with verified authorized sourcing."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Verified Partners",
+            "text": "Approved manufacturers and resellers with MAP compliance and clean supply chains."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Fulfillment Ready",
+            "text": "Blind dropshipping, FBA prep, and multi-channel fulfillment support."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+{% comment %}
+  Renders header menu links, skipping Home (logo links home).
+
+  Accepts:
+  - menu: {linklist} Navigation menu
+  - link_class: {String} CSS class for each link
+{% endcomment %}
+
+{%- if menu != blank -%}
+  {%- for link in menu.links -%}
+    {%- liquid
+      assign is_home = false
+      if link.url == routes.root_url or link.url == '/'
+        assign is_home = true
+      endif
+      assign link_title_downcase = link.title | downcase
+      if link_title_downcase == 'home'
+        assign is_home = true
+      endif
+    -%}
+    {%- unless is_home -%}
+      <li class="header__menu-item">
+        <a
+          href="{{ link.url }}"
+          class="{{ link_class }}{% if link.active %} header__menu-link--active{% endif %}"
+          {% if link.current %}aria-current="page"{% endif %}
+        >
+          {{ link.title | escape }}
+        </a>
+      </li>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endif -%}

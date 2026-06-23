@@ -1,0 +1,88 @@
+<section class="section" id="RichText-{{ section.id }}">
+  <div class="page-width" style="max-width: {% if section.settings.narrow %}72rem{% else %}var(--page-width){% endif %};">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="section__heading" style="{% if section.settings.center_heading %}text-align: center;{% endif %}">
+        {{ section.settings.heading | escape }}
+      </h2>
+    {%- endif -%}
+
+    <div class="rte{% if section.settings.use_editorial %} editorial{% endif %}">
+      {{ section.settings.content }}
+    </div>
+
+    {%- if section.settings.button_text != blank -%}
+      <div class="button-group" style="margin-top: 2.4rem;">
+        {% render 'button',
+          text: section.settings.button_text,
+          url: section.settings.button_url,
+          style: section.settings.button_style
+        %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "section",
+  "class": "section-rich-text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "center_heading",
+      "label": "Center heading",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "use_editorial",
+      "label": "Use editorial font",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "Narrow width",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>Add your content here.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "primary", "label": "Signal Red" },
+        { "value": "secondary", "label": "Steel Blue" },
+        { "value": "outline", "label": "Outline" }
+      ],
+      "default": "primary"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,74 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "background_style": "ice",
+        "eyebrow": "About ALLSTAR",
+        "heading": "About Us",
+        "subheading": "Manufacturer-direct wholesale distribution with integrity, compliance, and partnership at our core."
+      }
+    },
+    "brand_story": {
+      "type": "rich-text",
+      "settings": {
+        "use_editorial": true,
+        "narrow": true,
+        "content": "<p>ALLSTAR DISTRIBUTION INC is a B2B wholesale distributor headquartered in Brandon, Florida. We connect authorized manufacturers with approved resellers across the United States through inventory ownership, MAP compliance, and fulfillment-ready operations.</p><p>We are not a discount retailer, liquidation broker, or gray-market operator. ALLSTAR is an institutional distribution partner built for long-term manufacturer and reseller relationships.</p>"
+      }
+    },
+    "founder": {
+      "type": "founder-bio",
+      "settings": {
+        "eyebrow": "Leadership",
+        "name": "Gregory A. Reniska Sr.",
+        "title": "Founder, ALLSTAR DISTRIBUTION INC",
+        "bio": "<p>Gregory A. Reniska Sr. founded ALLSTAR DISTRIBUTION with over two decades of experience in wholesale distribution. His vision is to build an authorized distribution company that protects manufacturer brands while enabling reseller growth through verified inventory and operational excellence.</p>"
+      }
+    },
+    "values": {
+      "type": "values-grid",
+      "blocks": {
+        "v1": { "type": "value", "settings": { "title": "Integrity", "text": "Authorized sourcing and transparent business practices." } },
+        "v2": { "type": "value", "settings": { "title": "Compliance", "text": "MAP enforcement and contractual accountability." } },
+        "v3": { "type": "value", "settings": { "title": "Partnership", "text": "Long-term relationships with manufacturers and resellers." } },
+        "v4": { "type": "value", "settings": { "title": "Excellence", "text": "Operational reliability and fulfillment readiness." } },
+        "v5": { "type": "value", "settings": { "title": "Confidentiality", "text": "Protected pricing and supplier relationships." } }
+      },
+      "block_order": ["v1", "v2", "v3", "v4", "v5"],
+      "settings": {
+        "eyebrow": "Our Values",
+        "heading": "What We Stand For"
+      }
+    },
+    "differentiators": {
+      "type": "differentiators",
+      "blocks": {
+        "d1": { "type": "item", "settings": { "title": "Inventory Ownership", "text": "True distributor model — we own inventory, not broker deals." } },
+        "d2": { "type": "item", "settings": { "title": "22+ Years Experience", "text": "Decades of wholesale distribution expertise." } },
+        "d3": { "type": "item", "settings": { "title": "MAP Compliance", "text": "Contractual pricing protection for manufacturers and resellers." } },
+        "d4": { "type": "item", "settings": { "title": "Fulfillment Ready", "text": "Blind dropship and FBA prep capabilities." } }
+      },
+      "block_order": ["d1", "d2", "d3", "d4"],
+      "settings": {
+        "heading": "What Sets Us Apart"
+      }
+    },
+    "commitment": {
+      "type": "dual-commitment",
+      "blocks": {
+        "c1": { "type": "commitment", "settings": { "title": "To Manufacturers", "text": "<p>We protect your brand, enforce MAP pricing, and manage reseller relationships with integrity.</p>" } },
+        "c2": { "type": "commitment", "settings": { "title": "To Resellers", "text": "<p>We provide verified inventory, confidential pricing, and fulfillment support to help you grow.</p>" } }
+      },
+      "block_order": ["c1", "c2"],
+      "settings": {
+        "heading": "Our Commitment",
+        "button_primary_text": "Become a Customer",
+        "button_primary_url": "/pages/wholesale-application",
+        "button_secondary_text": "Manufacturer Partnership",
+        "button_secondary_url": "/pages/manufacturer-partnership"
+      }
+    }
+  },
+  "order": ["header", "brand_story", "founder", "values", "differentiators", "commitment"]
+}
